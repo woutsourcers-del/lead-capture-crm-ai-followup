@@ -1,0 +1,19 @@
+[Unit]
+Description=Lead Capture API (ZeroClick seller service)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/lead-capture-api
+EnvironmentFile=/home/ubuntu/lead-capture-api/.env
+ExecStart=/usr/bin/python3 /home/ubuntu/lead-capture-api/app.py
+Restart=on-failure
+RestartSec=5
+# The service listens on 127.0.0.1 by default; put it behind a reverse
+# proxy (Caddy/nginx with TLS) or a Cloudflare Tunnel for public access.
+# Never expose the standalone mode (no signing secret) publicly.
+
+[Install]
+WantedBy=multi-user.target
